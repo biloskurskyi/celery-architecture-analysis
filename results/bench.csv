@@ -1,0 +1,4 @@
+processes,total_seconds,tasks_per_second,mean_wait_seconds,max_wait_seconds
+1,20.2,1.98,9.8,19.7
+2,10.1,3.95,4.8,9.6
+4,5.1,7.89,2.3,4.5

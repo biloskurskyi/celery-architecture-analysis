@@ -58,3 +58,15 @@ def long_job_early(seconds):
 def long_job_late(self, seconds):
     time.sleep(seconds)
     return {"result": "done", "redelivered": bool(self.request.delivery_info.get("redelivered"))}
+
+
+@app.task
+def total(values):
+    return sum(values)
+
+
+@app.task
+def timed_job(sent_at, seconds):
+    waited = time.time() - sent_at
+    time.sleep(seconds)
+    return waited

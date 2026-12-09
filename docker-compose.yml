@@ -6,7 +6,7 @@ services:
 
   worker:
     build: .
-    command: celery -A tasks worker --loglevel=info --concurrency=2
+    command: celery -A tasks worker --loglevel=info --concurrency=${WORKER_CONCURRENCY:-2}
     environment:
       REDIS_URL: redis://redis:6379/0
     depends_on:
