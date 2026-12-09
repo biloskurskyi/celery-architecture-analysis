@@ -4,7 +4,11 @@
 
 Тут лежить невеликий стенд, на якому я запускаю Celery і дивлюся, як він працює: хто ставить задачу, де вона чекає, хто її виконує і куди йде результат.
 
-Проєкт, який аналізую: https://github.com/celery/celery
+Проєкт, який аналізую:
+
+- репозиторій проєкту: https://github.com/celery/celery
+- ліцензія, за якою він поширюється (BSD, 3 пункти): https://github.com/celery/celery/blob/main/LICENSE
+- сайт розробників, опис архітектури: https://docs.celeryq.dev/en/stable/internals/guide.html (будова коду) і https://docs.celeryq.dev/en/stable/internals/worker.html (будова воркера)
 
 Пояснювальна записка (PDF, 28 сторінок): [docs/DOOS_AZ_KNT-116m_Biloskurskyi.pdf](docs/DOOS_AZ_KNT-116m_Biloskurskyi.pdf). У ній опис проєкту, архітектура з діаграмами UML, метрики й опис цього стенда.
 
