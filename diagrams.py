@@ -1,9 +1,12 @@
+import csv
 from pathlib import Path
 
 from matplotlib.figure import Figure
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
 DIAGRAMS_DIR = Path("results/diagrams")
+STATIC_TABLE = Path("results/static/static_by_package.csv")
+STATIC_ROWS = 13
 FONT_SIZE = 10
 BLUE = "#dbe7f7"
 YELLOW = "#fdf1c7"
@@ -170,12 +173,29 @@ def draw_deployment():
     save(figure, "deployment.png")
 
 
+def draw_static_metrics():
+    with open(STATIC_TABLE, newline="") as file:
+        rows = [row for row in csv.DictReader(file) if row["kind"] != "total"][:STATIC_ROWS]
+    names = [row["name"] for row in rows]
+    figure = Figure(figsize=(11, 4.2))
+    size_axes, complexity_axes = figure.subplots(1, 2)
+    size_axes.barh(names, [int(row["sloc"]) for row in rows], color="#1f4e9c")
+    size_axes.invert_yaxis()
+    size_axes.set_xlabel("рядків коду (SLOC)")
+    complexity_axes.barh(names, [float(row["cc_avg"]) for row in rows], color="#c9862b")
+    complexity_axes.invert_yaxis()
+    complexity_axes.set_xlabel("середня цикломатична складність")
+    figure.tight_layout()
+    figure.savefig(DIAGRAMS_DIR / "static_metrics.png", dpi=DPI, bbox_inches="tight")
+
+
 def main():
     draw_context()
     draw_components()
     draw_sequence()
     draw_states()
     draw_deployment()
+    draw_static_metrics()
 
 
 if __name__ == "__main__":

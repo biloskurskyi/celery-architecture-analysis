@@ -86,6 +86,37 @@ uv run python main.py bench
 
 Удвічі більше процесів дає удвічі більше задач за секунду. Так є, бо задача тут просто чекає (`sleep`) і процеси один одному не заважають.
 
+## Метрики коду Celery
+
+Тут я міряю вже не стенд, а сам код Celery 5.7.0: наскільки він великий, наскільки складний і які частини від яких залежать. Код Celery при цьому не запускається, його читають як текст.
+
+```bash
+git clone --depth 1 --branch v5.7.0 https://github.com/celery/celery celery-src
+mkdir raw
+uvx radon raw celery-src/celery -j > raw/celery_raw.json
+uvx radon cc celery-src/celery -j > raw/celery_cc.json
+uvx radon mi celery-src/celery -j > raw/celery_mi.json
+python3 static_metrics/aggregate.py raw results/static
+python3 static_metrics/deps.py celery-src/celery results/static
+```
+
+Що виходить у `results/static/`:
+
+- `static_by_package.csv` — розмір, цикломатична складність і індекс супроводжуваності по кожному пакету;
+- `top_complex.csv` — 15 найскладніших функцій;
+- `package_deps.csv` і `package_deps_edges.csv` — хто кого імпортує;
+- `headline_other.csv` — ті самі зведені числа для kombu і billiard (для них потрібні такі самі клони й файли `kombu_*.json`, `billiard_*.json` у `raw`).
+
+Коротко: 161 файл, 30 374 рядки коду, середня складність 2,70. Найскладніше місце — `canvas.py`.
+
+## Діаграми
+
+```bash
+uv run python diagrams.py
+```
+
+Малює в `results/diagrams/` п'ять схем (контекст, компоненти, шлях однієї задачі, стани задачі, розгортання стенда) і графік метрик коду.
+
 Зупинити:
 
 ```bash

@@ -1,0 +1,16 @@
+n,name,type,file,line,cc,rank
+1,_chain.prepare_steps,method,celery/canvas.py,1313,50,F
+2,Celery.send_task,method,celery/app/base.py,1033,49,F
+3,sanitize_url,function,celery/app/utils.py,374,41,F
+4,RedisBackend.__init__,method,celery/backends/redis.py,498,39,E
+5,Request.on_failure,method,celery/worker/request.py,642,37,E
+6,Task.retry,method,celery/app/task.py,816,33,E
+7,AsynPool.flush,method,celery/concurrency/asynpool.py,1079,24,D
+8,AMQP.as_task_v2,method,celery/app/amqp.py,370,23,D
+9,RedisBackend.on_chord_part_return,method,celery/backends/redis.py,934,22,D
+10,CassandraBackend.__init__,method,celery/backends/cassandra.py,100,21,D
+11,remaining,function,celery/utils/time.py,236,21,D
+12,_merge_chain_step,function,celery/canvas.py,76,20,C
+13,crontab.remaining_delta,method,celery/schedules.py,614,20,C
+14,reprstream,function,celery/utils/saferepr.py,211,20,C
+15,Task.apply,method,celery/app/task.py,966,19,C
