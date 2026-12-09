@@ -165,7 +165,7 @@ def draw_deployment():
     box(axes, 3.7, 4.0, 2.6, 1.1, "worker\ncelery worker\n--concurrency=2", BLUE, "container")
     box(axes, 8.8, 4.0, 2.6, 1.1, "beat\ncelery beat\nheartbeat / 10 с", BLUE, "container")
     box(axes, 6.1, 0.6, 2.6, 1.1, "flower\nпорт 5555", GREEN, "container")
-    arrow(axes, (2.6, 4.0), (6.2, 3.1), "задачі, результати\nlocalhost:6390", offset=(0.45, 0.12))
+    arrow(axes, (2.6, 4.0), (6.2, 3.1), "задачі, результати\nlocalhost:6390", offset=(-0.05, -0.8))
     arrow(axes, (5.0, 4.0), (6.6, 3.5), "")
     arrow(axes, (10.1, 4.0), (8.4, 3.5), "")
     arrow(axes, (7.4, 1.7), (7.4, 2.3), "")
